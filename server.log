@@ -1,0 +1,158 @@
+Watching for file changes with StatReloader
+INFO:fetcher.utils.scraper:Scroll 1: 9 tiles
+INFO:fetcher.utils.scraper:Scroll 2: 9 tiles
+INFO:fetcher.utils.scraper:Scroll 3: 18 tiles
+INFO:fetcher.utils.scraper:Scroll 4: 18 tiles
+INFO:fetcher.utils.scraper:Scroll 5: 27 tiles
+INFO:fetcher.utils.scraper:Scroll 6: 27 tiles
+INFO:fetcher.utils.scraper:Scroll 7: 27 tiles
+INFO:fetcher.utils.scraper:Scroll 8: 36 tiles
+INFO:fetcher.utils.scraper:Scroll 9: 36 tiles
+INFO:fetcher.utils.scraper:Scroll 10: 45 tiles
+INFO:fetcher.utils.scraper:[1/45] https://revenuecat-shipyard-2026.devpost.com/?ref_feature=challenge&ref_medium=discover
+INFO:fetcher.utils.scraper:[2/45] https://amazon-nova.devpost.com/?ref_feature=challenge&ref_medium=discover
+INFO:fetcher.utils.scraper:[3/45] https://redditdailygames2026.devpost.com/?ref_feature=challenge&ref_medium=discover
+INFO:fetcher.utils.scraper:[4/45] https://elasticsearch.devpost.com/?ref_feature=challenge&ref_medium=discover
+INFO:fetcher.utils.scraper:[5/45] https://devstudiologitech2026.devpost.com/?ref_feature=challenge&ref_medium=discover
+INFO:fetcher.utils.scraper:[6/45] https://gitlab.devpost.com/?ref_feature=challenge&ref_medium=discover
+INFO:fetcher.utils.scraper:[7/45] https://digitalocean.devpost.com/?ref_feature=challenge&ref_medium=discover
+INFO:fetcher.utils.scraper:[8/45] https://developerweek-2026-hackathon.devpost.com/?ref_feature=challenge&ref_medium=discover
+/Users/kinjal/Desktop/ai_fetcher/fetcher/utils/scraper.py changed, reloading.
+INFO:django.utils.autoreload:/Users/kinjal/Desktop/ai_fetcher/fetcher/utils/scraper.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 12, 2026 - 11:56:08
+Django version 6.0.2, using settings 'ai_fetcher.settings'
+Starting development server at http://127.0.0.1:8003/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Watching for file changes with StatReloader
+INFO:fetcher.utils.scraper:Scroll 1: 9 tiles
+INFO:fetcher.utils.scraper:[1/9] https://revenuecat-shipyard-2026.devpost.com/?ref_feature=challenge&ref_medium=discover
+INFO:fetcher.utils.scraper:[2/9] https://amazon-nova.devpost.com/?ref_feature=challenge&ref_medium=discover
+INFO:fetcher.utils.scraper:[3/9] https://redditdailygames2026.devpost.com/?ref_feature=challenge&ref_medium=discover
+INFO:fetcher.utils.scraper:[4/9] https://elasticsearch.devpost.com/?ref_feature=challenge&ref_medium=discover
+INFO:fetcher.utils.scraper:[5/9] https://devstudiologitech2026.devpost.com/?ref_feature=challenge&ref_medium=discover
+INFO:fetcher.utils.scraper:[6/9] https://gitlab.devpost.com/?ref_feature=challenge&ref_medium=discover
+INFO:fetcher.utils.scraper:[7/9] https://digitalocean.devpost.com/?ref_feature=challenge&ref_medium=discover
+INFO:fetcher.utils.scraper:[8/9] https://developerweek-2026-hackathon.devpost.com/?ref_feature=challenge&ref_medium=discover
+INFO:fetcher.utils.scraper:[9/9] https://devdash.devpost.com/?ref_feature=challenge&ref_medium=discover
+[12/Feb/2026 11:59:38] "POST /api/events/scrape/ HTTP/1.1" 201 37811
+/Users/kinjal/Desktop/ai_fetcher/ai_fetcher/settings.py changed, reloading.
+INFO:django.utils.autoreload:/Users/kinjal/Desktop/ai_fetcher/ai_fetcher/settings.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 12, 2026 - 11:57:22
+Django version 6.0.2, using settings 'ai_fetcher.settings'
+Starting development server at http://127.0.0.1:8003/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Watching for file changes with StatReloader
+/Users/kinjal/Desktop/ai_fetcher/fetcher/management/commands/parse_with_llm.py changed, reloading.
+INFO:django.utils.autoreload:/Users/kinjal/Desktop/ai_fetcher/fetcher/management/commands/parse_with_llm.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 12, 2026 - 12:06:34
+Django version 6.0.2, using settings 'ai_fetcher.settings'
+Starting development server at http://127.0.0.1:8003/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Watching for file changes with StatReloader
+/Users/kinjal/Desktop/ai_fetcher/fetcher/management/commands/parse_with_llm.py:428: SyntaxWarning: invalid escape sequence '\{'
+  m = re.search(r'\{.*\}', text, flags=re.S)
+[12/Feb/2026 12:20:08] "GET /api/events/ HTTP/1.1" 200 159586
+[12/Feb/2026 12:20:08] "GET /static/rest_framework/css/default.css HTTP/1.1" 200 1152
+[12/Feb/2026 12:20:08] "GET /static/rest_framework/css/bootstrap-tweaks.css HTTP/1.1" 200 3426
+[12/Feb/2026 12:20:08] "GET /static/rest_framework/js/ajax-form.js HTTP/1.1" 200 3796
+[12/Feb/2026 12:20:08] "GET /static/rest_framework/js/csrf.js HTTP/1.1" 200 1793
+[12/Feb/2026 12:20:08] "GET /static/rest_framework/css/prettify.css HTTP/1.1" 200 817
+[12/Feb/2026 12:20:08] "GET /static/rest_framework/js/default.js HTTP/1.1" 200 1268
+[12/Feb/2026 12:20:08] "GET /static/rest_framework/js/prettify-min.js HTTP/1.1" 200 13632
+[12/Feb/2026 12:20:08] "GET /static/rest_framework/js/load-ajax-form.js HTTP/1.1" 200 59
+[12/Feb/2026 12:20:08] "GET /static/rest_framework/css/bootstrap.min.css HTTP/1.1" 200 121457
+[12/Feb/2026 12:20:08] "GET /static/rest_framework/js/bootstrap.min.js HTTP/1.1" 200 39680
+[12/Feb/2026 12:20:08] "GET /static/rest_framework/js/jquery-3.7.1.min.js HTTP/1.1" 200 87533
+[12/Feb/2026 12:20:08] "GET /static/rest_framework/img/grid.png HTTP/1.1" 200 1458
+Not Found: /favicon.ico
+WARNING:django.request:Not Found: /favicon.ico
+[12/Feb/2026 12:20:08] "GET /favicon.ico HTTP/1.1" 404 2502
+/Users/kinjal/Desktop/ai_fetcher/fetcher/views.py changed, reloading.
+INFO:django.utils.autoreload:/Users/kinjal/Desktop/ai_fetcher/fetcher/views.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 12, 2026 - 12:08:50
+Django version 6.0.2, using settings 'ai_fetcher.settings'
+Starting development server at http://127.0.0.1:8003/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Watching for file changes with StatReloader
+/Users/kinjal/Desktop/ai_fetcher/fetcher/management/commands/parse_with_llm.py changed, reloading.
+INFO:django.utils.autoreload:/Users/kinjal/Desktop/ai_fetcher/fetcher/management/commands/parse_with_llm.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 12, 2026 - 12:24:40
+Django version 6.0.2, using settings 'ai_fetcher.settings'
+Starting development server at http://127.0.0.1:8003/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Watching for file changes with StatReloader
+/Users/kinjal/Desktop/ai_fetcher/fetcher/management/commands/parse_with_llm.py:428: SyntaxWarning: invalid escape sequence '\{'
+  m = re.search(r'\{.*\}', text, flags=re.S)
+/Users/kinjal/Desktop/ai_fetcher/ai_fetcher/settings.py changed, reloading.
+INFO:django.utils.autoreload:/Users/kinjal/Desktop/ai_fetcher/ai_fetcher/settings.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 12, 2026 - 12:35:21
+Django version 6.0.2, using settings 'ai_fetcher.settings'
+Starting development server at http://127.0.0.1:8003/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Watching for file changes with StatReloader
+Bad Request: /api/events/
+WARNING:django.request:Bad Request: /api/events/
+[12/Feb/2026 17:37:32] "POST /api/events/ HTTP/1.1" 400 7375
+[12/Feb/2026 17:37:32] "GET /static/rest_framework/css/bootstrap.min.css HTTP/1.1" 304 0
+[12/Feb/2026 17:37:32] "GET /static/rest_framework/css/bootstrap-tweaks.css HTTP/1.1" 304 0
+[12/Feb/2026 17:37:32] "GET /static/rest_framework/css/prettify.css HTTP/1.1" 304 0
+[12/Feb/2026 17:37:32] "GET /static/rest_framework/css/default.css HTTP/1.1" 304 0
+[12/Feb/2026 17:37:32] "GET /static/rest_framework/js/jquery-3.7.1.min.js HTTP/1.1" 304 0
+[12/Feb/2026 17:37:32] "GET /static/rest_framework/js/ajax-form.js HTTP/1.1" 304 0
+[12/Feb/2026 17:37:32] "GET /static/rest_framework/js/bootstrap.min.js HTTP/1.1" 304 0
+[12/Feb/2026 17:37:32] "GET /static/rest_framework/js/load-ajax-form.js HTTP/1.1" 304 0
+[12/Feb/2026 17:37:32] "GET /static/rest_framework/js/csrf.js HTTP/1.1" 304 0
+[12/Feb/2026 17:37:32] "GET /static/rest_framework/js/prettify-min.js HTTP/1.1" 304 0
+[12/Feb/2026 17:37:32] "GET /static/rest_framework/js/default.js HTTP/1.1" 304 0
+Bad Request: /api/events/
+WARNING:django.request:Bad Request: /api/events/
+[12/Feb/2026 17:37:49] "POST /api/events/ HTTP/1.1" 400 7375
+/Users/kinjal/Desktop/ai_fetcher/fetcher/utils/mongo.py changed, reloading.
+INFO:django.utils.autoreload:/Users/kinjal/Desktop/ai_fetcher/fetcher/utils/mongo.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 12, 2026 - 16:30:53
+Django version 6.0.2, using settings 'ai_fetcher.settings'
+Starting development server at http://127.0.0.1:8003/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Watching for file changes with StatReloader

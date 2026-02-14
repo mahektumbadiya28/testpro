@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hackathon Scraper</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 16px;
+            background: #0f172a;
+            color: #e5e7eb;
+        }
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        .card {
+            background: #020617;
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin-bottom: 16px;
+            border: 1px solid #1e293b;
+            box-shadow: 0 14px 45px rgba(0,0,0,0.35);
+        }
+        label {
+            font-size: 0.9rem;
+            color: #9ca3af;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px 12px;
+            margin-top: 6px;
+            border-radius: 10px;
+            border: 1px solid #334155;
+            background: #020617;
+            color: #e5e7eb;
+            outline: none;
+            font-size: 0.95rem;
+        }
+        input[type="text"]:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 1px #38bdf8;
+        }
+        button {
+            margin-top: 14px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        #status {
+            margin-top: 8px;
+            font-size: 0.9rem;
+        }
+        #status.error {
+            color: #f97373;
+        }
+        #status.ok {
+            color: #4ade80;
+        }
+        .results {
+            margin-top: 24px;
+        }
+        .event {
+            background: #020617;
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            border: 1px solid #1f2937;
+        }
+        .event-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .event-meta {
+            font-size: 0.85rem;
+            color: #9ca3af;
+            margin-bottom: 4px;
+        }
+        .event a {
+            color: #38bdf8;
+            font-size: 0.85rem;
+        }
+        .small {
+            font-size: 0.8rem;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Hackathon Scraper</h1>
+    <p class="small">Paste a Devpost listing URL, hit scrape, and wait for parsed events.</p>
+
+    <div class="card">
+        <label for="urlInput">Devpost listing URL</label>
+        <input
+            type="text"
+            id="urlInput"
+            placeholder="https://devpost.com/hackathons"
+        />
+        <button id="scrapeBtn">Scrape & Parse</button>
+        <div id="status"></div>
+    </div>
+
+    <div class="results">
+        <h2 style="font-size:1.1rem; margin-bottom:8px;">Results</h2>
+        <div id="resultsContainer"></div>
+    </div>
+
+    <script>
+        const btn = document.getElementById('scrapeBtn');
+        const urlInput = document.getElementById('urlInput');
+        const statusEl = document.getElementById('status');
+        const resultsEl = document.getElementById('resultsContainer');
+
+        function setStatus(text, type = "") {
+            statusEl.textContent = text;
+            statusEl.className = type ? type : "";
+        }
+
+        function renderResults(events) {
+            resultsEl.innerHTML = "";
+            if (!events || events.length === 0) {
+                resultsEl.innerHTML = "<p class='small'>No events returned.</p>";
+                return;
+            }
+
+            events.forEach(evt => {
+                const div = document.createElement('div');
+                div.className = 'event';
+
+                const title = evt.name || "(no title)";
+                const deadline = evt.deadline || "Unknown deadline";
+                const host = evt.host || "Unknown host";
+                const location = evt.location || "Unknown location";
+                const prize = evt.prize || "";
+
+                div.innerHTML = `
+                    <div class="event-title">${title}</div>
+                    <div class="event-meta">
+                        🕒 ${deadline} &nbsp;•&nbsp;
+                        📍 ${location} &nbsp;•&nbsp;
+                        🏢 ${host}
+                    </div>
+                    ${prize ? `<div class="event-meta">💰 ${prize}</div>` : ""}
+                    ${
+                        evt.register_url
+                            ? `<div class="small">🔗 <a href="${evt.register_url}" target="_blank" rel="noopener noreferrer">Register link</a></div>`
+                            : ""
+                    }
+                `;
+                resultsEl.appendChild(div);
+            });
+        }
+
+        async function loadAllEvents() {
+            try {
+                const resp = await fetch("/api/events/");
+                if (!resp.ok) {
+                    console.error("Failed to load events list", await resp.text());
+                    return;
+                }
+                const data = await resp.json();  // DRF returns a plain array
+                renderResults(data);
+            } catch (err) {
+                console.error("Error loading events:", err);
+            }
+        }
+
+        btn.addEventListener('click', async () => {
+            const url = urlInput.value.trim();
+            if (!url) {
+                setStatus("Please enter a URL first.", "error");
+                return;
+            }
+
+            btn.disabled = true;
+            setStatus("Scraping and parsing... this may take a bit.", "");
+            // don’t clear results here; user can still see old ones
+            // resultsEl.innerHTML = "";
+
+            try {
+                const resp = await fetch("/api/events/scrape/", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({ url }),
+                });
+
+                const data = await resp.json();
+
+                if (!resp.ok) {
+                    console.error(data);
+                    setStatus(data.error || "Something went wrong.", "error");
+                    return;
+                }
+
+                setStatus(data.message || "Done.", "ok");
+                // refresh from DB so we always show the full table
+                await loadAllEvents();
+            } catch (err) {
+                console.error(err);
+                setStatus("Network error. Check if Django server is running.", "error");
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        // Load everything from the database when the page opens
+        loadAllEvents();
+    </script>
+</body>
+</html>
