@@ -262,3 +262,352 @@ Quit the server with CONTROL-C.
 WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
 For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
 Watching for file changes with StatReloader
+/Users/kinjal/Desktop/ai_fetcher/fetcher/utils/scraper.py changed, reloading.
+INFO:django.utils.autoreload:/Users/kinjal/Desktop/ai_fetcher/fetcher/utils/scraper.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 15, 2026 - 15:04:08
+Django version 6.0.2, using settings 'ai_fetcher.settings'
+Starting development server at http://127.0.0.1:8003/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Watching for file changes with StatReloader
+/Users/kinjal/Desktop/ai_fetcher/fetcher/urls.py changed, reloading.
+INFO:django.utils.autoreload:/Users/kinjal/Desktop/ai_fetcher/fetcher/urls.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 16, 2026 - 07:40:58
+Django version 6.0.2, using settings 'ai_fetcher.settings'
+Starting development server at http://127.0.0.1:8003/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Watching for file changes with StatReloader
+Exception in thread django-main-thread:
+Traceback (most recent call last):
+  File "/Users/kinjal/Desktop/ai_fetcher/.venv/lib/python3.13/site-packages/django/core/checks/urls.py", line 136, in check_custom_error_handlers
+    handler = resolver.resolve_error_handler(status_code)
+  File "/Users/kinjal/Desktop/ai_fetcher/.venv/lib/python3.13/site-packages/django/urls/resolvers.py", line 743, in resolve_error_handler
+    callback = getattr(self.urlconf_module, "handler%s" % view_type, None)
+                       ^^^^^^^^^^^^^^^^^^^
+  File "/Users/kinjal/Desktop/ai_fetcher/.venv/lib/python3.13/site-packages/django/utils/functional.py", line 47, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ~~~~~~~~~^^^^^^^^^^
+  File "/Users/kinjal/Desktop/ai_fetcher/.venv/lib/python3.13/site-packages/django/urls/resolvers.py", line 722, in urlconf_module
+    return import_module(self.urlconf_name)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1026, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/Users/kinjal/Desktop/ai_fetcher/ai_fetcher/urls.py", line 36, in <module>
+    path('api/', include('fetcher.urls')),
+                 ~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/kinjal/Desktop/ai_fetcher/.venv/lib/python3.13/site-packages/django/urls/conf.py", line 39, in include
+    urlconf_module = import_module(urlconf_module)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1026, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/Users/kinjal/Desktop/ai_fetcher/fetcher/urls.py", line 27, in <module>
+    from .views import mongo_health
+ImportError: cannot import name 'mongo_health' from 'fetcher.views' (/Users/kinjal/Desktop/ai_fetcher/fetcher/views.py)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/threading.py", line 994, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kinjal/Desktop/ai_fetcher/.venv/lib/python3.13/site-packages/django/utils/autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "/Users/kinjal/Desktop/ai_fetcher/.venv/lib/python3.13/site-packages/django/core/management/commands/runserver.py", line 134, in inner_run
+    self.check(**check_kwargs)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/kinjal/Desktop/ai_fetcher/.venv/lib/python3.13/site-packages/django/core/management/base.py", line 496, in check
+    all_issues = checks.run_checks(
+        app_configs=app_configs,
+    ...<2 lines>...
+        databases=databases,
+    )
+  File "/Users/kinjal/Desktop/ai_fetcher/.venv/lib/python3.13/site-packages/django/core/checks/registry.py", line 89, in run_checks
+    new_errors = check(app_configs=app_configs, databases=databases)
+  File "/Users/kinjal/Desktop/ai_fetcher/.venv/lib/python3.13/site-packages/django/core/checks/urls.py", line 138, in check_custom_error_handlers
+    path = getattr(resolver.urlconf_module, "handler%s" % status_code)
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kinjal/Desktop/ai_fetcher/.venv/lib/python3.13/site-packages/django/utils/functional.py", line 47, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ~~~~~~~~~^^^^^^^^^^
+  File "/Users/kinjal/Desktop/ai_fetcher/.venv/lib/python3.13/site-packages/django/urls/resolvers.py", line 722, in urlconf_module
+    return import_module(self.urlconf_name)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1026, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/Users/kinjal/Desktop/ai_fetcher/ai_fetcher/urls.py", line 36, in <module>
+    path('api/', include('fetcher.urls')),
+                 ~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/kinjal/Desktop/ai_fetcher/.venv/lib/python3.13/site-packages/django/urls/conf.py", line 39, in include
+    urlconf_module = import_module(urlconf_module)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1026, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/Users/kinjal/Desktop/ai_fetcher/fetcher/urls.py", line 27, in <module>
+    from .views import mongo_health
+ImportError: cannot import name 'mongo_health' from 'fetcher.views' (/Users/kinjal/Desktop/ai_fetcher/fetcher/views.py)
+/Users/kinjal/Desktop/ai_fetcher/fetcher/views.py changed, reloading.
+INFO:django.utils.autoreload:/Users/kinjal/Desktop/ai_fetcher/fetcher/views.py changed, reloading.
+Performing system checks...
+
+Watching for file changes with StatReloader
+Exception in thread django-main-thread:
+Traceback (most recent call last):
+  File "/Users/kinjal/Desktop/ai_fetcher/.venv/lib/python3.13/site-packages/django/core/checks/urls.py", line 136, in check_custom_error_handlers
+    handler = resolver.resolve_error_handler(status_code)
+  File "/Users/kinjal/Desktop/ai_fetcher/.venv/lib/python3.13/site-packages/django/urls/resolvers.py", line 743, in resolve_error_handler
+    callback = getattr(self.urlconf_module, "handler%s" % view_type, None)
+                       ^^^^^^^^^^^^^^^^^^^
+  File "/Users/kinjal/Desktop/ai_fetcher/.venv/lib/python3.13/site-packages/django/utils/functional.py", line 47, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ~~~~~~~~~^^^^^^^^^^
+  File "/Users/kinjal/Desktop/ai_fetcher/.venv/lib/python3.13/site-packages/django/urls/resolvers.py", line 722, in urlconf_module
+    return import_module(self.urlconf_name)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1026, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/Users/kinjal/Desktop/ai_fetcher/ai_fetcher/urls.py", line 36, in <module>
+    path('api/', include('fetcher.urls')),
+                 ~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/kinjal/Desktop/ai_fetcher/.venv/lib/python3.13/site-packages/django/urls/conf.py", line 39, in include
+    urlconf_module = import_module(urlconf_module)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1026, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/Users/kinjal/Desktop/ai_fetcher/fetcher/urls.py", line 25, in <module>
+    from .views import EventViewSet, scrape_events
+  File "/Users/kinjal/Desktop/ai_fetcher/fetcher/views.py", line 23, in <module>
+    from fetcher.utils.mongo import events_collection
+ImportError: cannot import name 'events_collection' from 'fetcher.utils.mongo' (/Users/kinjal/Desktop/ai_fetcher/fetcher/utils/mongo.py)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/threading.py", line 994, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kinjal/Desktop/ai_fetcher/.venv/lib/python3.13/site-packages/django/utils/autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "/Users/kinjal/Desktop/ai_fetcher/.venv/lib/python3.13/site-packages/django/core/management/commands/runserver.py", line 134, in inner_run
+    self.check(**check_kwargs)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/kinjal/Desktop/ai_fetcher/.venv/lib/python3.13/site-packages/django/core/management/base.py", line 496, in check
+    all_issues = checks.run_checks(
+        app_configs=app_configs,
+    ...<2 lines>...
+        databases=databases,
+    )
+  File "/Users/kinjal/Desktop/ai_fetcher/.venv/lib/python3.13/site-packages/django/core/checks/registry.py", line 89, in run_checks
+    new_errors = check(app_configs=app_configs, databases=databases)
+  File "/Users/kinjal/Desktop/ai_fetcher/.venv/lib/python3.13/site-packages/django/core/checks/urls.py", line 138, in check_custom_error_handlers
+    path = getattr(resolver.urlconf_module, "handler%s" % status_code)
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kinjal/Desktop/ai_fetcher/.venv/lib/python3.13/site-packages/django/utils/functional.py", line 47, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ~~~~~~~~~^^^^^^^^^^
+  File "/Users/kinjal/Desktop/ai_fetcher/.venv/lib/python3.13/site-packages/django/urls/resolvers.py", line 722, in urlconf_module
+    return import_module(self.urlconf_name)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1026, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/Users/kinjal/Desktop/ai_fetcher/ai_fetcher/urls.py", line 36, in <module>
+    path('api/', include('fetcher.urls')),
+                 ~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/kinjal/Desktop/ai_fetcher/.venv/lib/python3.13/site-packages/django/urls/conf.py", line 39, in include
+    urlconf_module = import_module(urlconf_module)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1026, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/Users/kinjal/Desktop/ai_fetcher/fetcher/urls.py", line 25, in <module>
+    from .views import EventViewSet, scrape_events
+  File "/Users/kinjal/Desktop/ai_fetcher/fetcher/views.py", line 23, in <module>
+    from fetcher.utils.mongo import events_collection
+ImportError: cannot import name 'events_collection' from 'fetcher.utils.mongo' (/Users/kinjal/Desktop/ai_fetcher/fetcher/utils/mongo.py)
+/Users/kinjal/Desktop/ai_fetcher/fetcher/utils/mongo.py changed, reloading.
+INFO:django.utils.autoreload:/Users/kinjal/Desktop/ai_fetcher/fetcher/utils/mongo.py changed, reloading.
+Performing system checks...
+
+Watching for file changes with StatReloader
+/Users/kinjal/Desktop/ai_fetcher/fetcher/utils/scraper.py changed, reloading.
+INFO:django.utils.autoreload:/Users/kinjal/Desktop/ai_fetcher/fetcher/utils/scraper.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 16, 2026 - 08:07:33
+Django version 6.0.2, using settings 'ai_fetcher.settings'
+Starting development server at http://127.0.0.1:8003/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Watching for file changes with StatReloader
+/Users/kinjal/Desktop/ai_fetcher/fetcher/utils/scraper.py changed, reloading.
+INFO:django.utils.autoreload:/Users/kinjal/Desktop/ai_fetcher/fetcher/utils/scraper.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 16, 2026 - 08:23:03
+Django version 6.0.2, using settings 'ai_fetcher.settings'
+Starting development server at http://127.0.0.1:8003/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Watching for file changes with StatReloader
+/Users/kinjal/Desktop/ai_fetcher/fetcher/utils/scraper.py changed, reloading.
+INFO:django.utils.autoreload:/Users/kinjal/Desktop/ai_fetcher/fetcher/utils/scraper.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 16, 2026 - 08:52:40
+Django version 6.0.2, using settings 'ai_fetcher.settings'
+Starting development server at http://127.0.0.1:8003/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Watching for file changes with StatReloader
+/Users/kinjal/Desktop/ai_fetcher/fetcher/utils/scraper.py changed, reloading.
+INFO:django.utils.autoreload:/Users/kinjal/Desktop/ai_fetcher/fetcher/utils/scraper.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 16, 2026 - 09:17:30
+Django version 6.0.2, using settings 'ai_fetcher.settings'
+Starting development server at http://127.0.0.1:8003/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Watching for file changes with StatReloader
+/Users/kinjal/Desktop/ai_fetcher/fetcher/urls.py changed, reloading.
+INFO:django.utils.autoreload:/Users/kinjal/Desktop/ai_fetcher/fetcher/urls.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 16, 2026 - 09:19:35
+Django version 6.0.2, using settings 'ai_fetcher.settings'
+Starting development server at http://127.0.0.1:8003/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Watching for file changes with StatReloader
+/Users/kinjal/Desktop/ai_fetcher/fetcher/views.py changed, reloading.
+INFO:django.utils.autoreload:/Users/kinjal/Desktop/ai_fetcher/fetcher/views.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 16, 2026 - 09:26:13
+Django version 6.0.2, using settings 'ai_fetcher.settings'
+Starting development server at http://127.0.0.1:8003/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Watching for file changes with StatReloader
+/Users/kinjal/Desktop/ai_fetcher/fetcher/utils/scraper.py changed, reloading.
+INFO:django.utils.autoreload:/Users/kinjal/Desktop/ai_fetcher/fetcher/utils/scraper.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 16, 2026 - 09:26:58
+Django version 6.0.2, using settings 'ai_fetcher.settings'
+Starting development server at http://127.0.0.1:8003/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Watching for file changes with StatReloader
+/Users/kinjal/Desktop/ai_fetcher/fetcher/utils/scraper.py changed, reloading.
+INFO:django.utils.autoreload:/Users/kinjal/Desktop/ai_fetcher/fetcher/utils/scraper.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 16, 2026 - 09:27:33
+Django version 6.0.2, using settings 'ai_fetcher.settings'
+Starting development server at http://127.0.0.1:8003/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Watching for file changes with StatReloader
+/Users/kinjal/Desktop/ai_fetcher/fetcher/urls.py changed, reloading.
+INFO:django.utils.autoreload:/Users/kinjal/Desktop/ai_fetcher/fetcher/urls.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 16, 2026 - 09:28:42
+Django version 6.0.2, using settings 'ai_fetcher.settings'
+Starting development server at http://127.0.0.1:8003/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Watching for file changes with StatReloader

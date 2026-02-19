@@ -23,11 +23,30 @@ def parse_hackathon_text(raw_text: str) -> dict:
     description = None
 
     # --- Title ---
-    # Usually line containing keywords like "Hackathon" or uppercased words
-    for l in lines:
-        if re.search(r'hackathon|challenge|build|project|code', l, re.I):
-            title = l.strip()
+    # Usually a line containing keywords, but skip generic header/nav buttons
+    SKIP_WORDS = r'login|sign up|register|join|share|fb-icon|tw-icon|linked-in|subscribe|cookies|host a hackathon|resources|my projects|overview'
+    
+    # We skip the first few lines which are usually navigation (Join/Host/Login)
+    # The title usually follows navigation markers like "Feedback Survey" or "Participants"
+    nav_end_idx = 0
+    for i, l in enumerate(lines[:30]):
+        if re.search(r'Feedback Survey|Sign up|Log in|Updates|Discussions', l, re.I):
+            nav_end_idx = i + 1
+
+    candidate_lines = lines[nav_end_idx:nav_end_idx + 20]
+    for l in candidate_lines:
+        cleaned_l = l.strip()
+        if len(cleaned_l) < 4: continue
+        if re.search(SKIP_WORDS, cleaned_l, re.I): continue
+        
+        # Look for hackathon indicators
+        if re.search(r'hackathon|challenge|build|project|code|thriving|world|global|innovation|ai|app', cleaned_l, re.I):
+            title = cleaned_l
             break
+    
+    # If still no title, fallback to first non-empty line after nav
+    if not title and len(lines) > nav_end_idx:
+        title = lines[nav_end_idx]
 
     # --- Prize ---
     m = re.search(r'\$[0-9,]+(?:\s?(?:in cash|in prizes)?)', joined, re.I)

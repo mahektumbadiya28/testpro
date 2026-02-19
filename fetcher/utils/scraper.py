@@ -56,7 +56,7 @@ def scrape_details(page, url):
     }
 
 
-def scrape_website(url, headless=False, max_scrolls=1, plateau_limit=5):
+def scrape_website(url, headless=False, max_scrolls=50, plateau_limit=5):
     results = []
 
     with sync_playwright() as p:
